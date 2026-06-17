@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+</head>
+
+<body style="background:#111;color:white;text-align:center">
+
+<h2>👥 المستخدمين</h2>
+
+<div id="list"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+import { getFirestore, collection, getDocs } 
+from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "XXX",
+  authDomain: "XXX",
+  projectId: "XXX"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadUsers() {
+const snap = await getDocs(collection(db,"users"));
+
+snap.forEach(doc => {
+let div = document.createElement("div");
+div.innerHTML = "📧 " + doc.data().email;
+document.getElementById("list").appendChild(div);
+});
+}
+
+loadUsers();
+</script>
+
+</body>
+</html>
